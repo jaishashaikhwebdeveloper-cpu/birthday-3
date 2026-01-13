@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🌌🎂</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', Arial;
+    background: black;
+    overflow: hidden;
+  }
+
+  /* 🌌 Aesthetic Background Layers */
+  .bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+    background:
+      radial-gradient(circle at 20% 30%, #ff66ff55, transparent 40%),
+      radial-gradient(circle at 80% 70%, #9d4edd55, transparent 45%),
+      radial-gradient(circle at 50% 50%, #000, #000);
+  }
+
+  .stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0.15;
+    animation: twinkle 6s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.1; }
+    to { opacity: 0.25; }
+  }
+
+  .glow-orb {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: move 10s infinite alternate;
+    z-index: -1;
+  }
+
+  .orb1 { background:#ff66ff; top:10%; left:10%; }
+  .orb2 { background:#9d4edd; bottom:15%; right:15%; animation-delay:2s; }
+  .orb3 { background:#ff99cc; top:60%; left:40%; animation-delay:4s; }
+
+  @keyframes move {
+    from { transform: translate(0,0); }
+    to { transform: translate(80px,-60px); }
+  }
+
+  /* 🌸 Pages */
+  .page {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: pink;
+  }
+
+  .active { display: flex; }
+
+  h1 { font-size: 2.8rem; color: #ff66ff; }
+  h2 { color: #c77dff; }
+
+  button {
+    padding: 14px 30px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg,#ff66ff,#9d4edd);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 0 15px #ff66ff;
+  }
+
+  .bounce { animation: bounce 1.5s infinite; }
+  @keyframes bounce {
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+  }
+
+  .float { animation: float 4s infinite; }
+  @keyframes float {
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-40px)}
+    100%{transform:translateY(0)}
+  }
+
+  .card {
+    background: rgba(30,0,40,0.85);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px #ff66ff;
+    max-width: 420px;
+    backdrop-filter: blur(8px);
+  }
+
+  /* 🎊 Confetti */
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall 3s linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🌌 BACKGROUND -->
+<div class="bg"></div>
+<div class="stars"></div>
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+<div class="glow-orb orb3"></div>
+
+<script>
+let page = 1;
+
+function next() {
+  document.getElementById("p"+page).classList.remove("active");
+  page++;
+  document.getElementById("p"+page).classList.add("active");
+  if(page===20) confetti();
+}
+
+function confetti(){
+  for(let i=0;i<80;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=2+Math.random()*3+"s";
+    c.style.backgroundColor=["#ff66ff","#9d4edd","#ff99cc"][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+  }
+}
+
+function revealSecret(id){
+  document.getElementById(id).innerHTML="🤫 Secret unlocked: You are magical & loved 💖";
+}
+
+let clicks=0;
+function clickGame(){
+  clicks++;
+  document.getElementById("score").innerText=clicks;
+}
+
+function blow(){
+  document.getElementById("candle").innerText="💨✨ Candles blown!";
+}
+</script>
+
+<!-- 🌟 PAGES (same content, aesthetic background applied) -->
+<div class="page active" id="p1"><div><h1>🎉 Birthday Magic Begins 🎉</h1><button onclick="next()">Start</button></div></div>
+<div class="page" id="p2"><div><h1 class="bounce">Purple Night Vibes 🟣</h1><button onclick="next()">Next</button></div></div>
+<div class="page" id="p3"><div><h1>Pink Dreams 💖</h1><button onclick="next()">Next</button></div></div>
+<div class="page" id="p4"><div><h1>Midnight Glow ⚫✨</h1><button onclick="next()">Next</button></div></div>
+<div class="page" id="p5"><div><h1>🎈 Floating Balloons 🎈</h1><div class="float">🎈🎈🎈</div><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p6"><div><h1>🍰 Build the Cake</h1><button onclick="clickGame()">Add Layer</button><p>Layers: <span id="score">0</span></p><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p7"><div><h1>🕯️ Blow Candles</h1><div id="candle" style="font-size:4rem">🕯️🕯️🕯️</div><button onclick="blow()">Blow</button><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p8"><div><h1>🤫 Mini Secret</h1><button onclick="revealSecret('s1')">Reveal</button><p id="s1"></p><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p9"><div><h1>🎮 Mini Game</h1><button onclick="clickGame()">Click!</button><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p10"><div><h1 class="bounce">✨ Funky Energy ✨</h1><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p11"><div><h1>💜 You Matter 💜</h1><button onclick="next()">Next</button></div></div>
+<div class="page" id="p12"><div><h1>🎁 Surprise Loading…</h1><button onclick="next()">Next</button></div></div>
+<div class="page" id="p13"><div><h1>🌙 Soft Night Magic</h1><button onclick="next()">Next</button></div></div>
+<div class="page" id="p14"><div><h1>😎 Funk Level MAX</h1><button onclick="next()">Next</button></div></div>
+<div class="page" id="p15"><div><h1>🎊 Almost There</h1><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p16"><div><h1>🎈 Balloons Fly High</h1><div class="float">🎈🎈🎈</div><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p17"><div><h1>💌 Cute Letter</h1><div class="card"><p>You are a beautiful soul, never forget that 💕</p></div><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p18"><div><h1>🎂 Cake Time</h1><div class="bounce">🍰</div><button onclick="next()">Next</button></div></div>
+
+<div class="page" id="p19"><div><h1>💖 Final Message</h1><h2>You are deeply loved</h2><button onclick="next()">Open</button></div></div>
+
+<div class="page" id="p20"><div class="card"><h1>🎉 HAPPY BIRTHDAY 🎉</h1><h2>May your life glow forever 💜💖</h2></div></div>
+
+</body>
+</html>
